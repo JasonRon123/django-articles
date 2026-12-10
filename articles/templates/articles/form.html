@@ -1,0 +1,25 @@
+{% extends 'articles/base.html' %}
+
+{% block title %}{% if article %}Редактировать статью{% else %}Новая статья{% endif %}{% endblock %}
+
+{% block content %}
+<section class="editor" aria-labelledby="page-title">
+    <a class="back-link" href="{% url 'article-list' %}"><span aria-hidden="true">←</span> К статьям</a>
+    <h1 id="page-title">{% if article %}Редактировать статью{% else %}Новая статья{% endif %}</h1>
+    <form method="post" class="article-form">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {% for field in form %}
+            <div class="field">
+                {{ field.label_tag }}
+                {{ field }}
+                {{ field.errors }}
+            </div>
+        {% endfor %}
+        <div class="form-actions">
+            <button type="submit" class="button primary">{% if article %}Сохранить изменения{% else %}Опубликовать{% endif %}</button>
+            <a class="button secondary" href="{% url 'article-list' %}">Отмена</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Статьи{% endblock %} · Редакция</title>
+    <link rel="stylesheet" href="{% static 'articles/site.css' %}">
+</head>
+<body>
+    <header class="topbar">
+        <nav class="shell navigation" aria-label="Основное меню">
+            <a class="wordmark" href="{% url 'article-list' %}">Редакция<span aria-hidden="true">.</span></a>
+            <div class="navigation-links">
+                <a href="{% url 'article-list' %}"{% if request.resolver_match.url_name == 'article-list' %} aria-current="page"{% endif %}>Статьи</a>
+                <a href="{% url 'api-articles' %}">API</a>
+            </div>
+        </nav>
+    </header>
+    <main class="shell">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

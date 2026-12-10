@@ -1,0 +1,40 @@
+{% extends 'articles/base.html' %}
+
+{% block content %}
+<section class="page-heading" aria-labelledby="page-title">
+    <h1 id="page-title">Статьи</h1>
+    <a class="button primary" href="{% url 'article-create' %}"><span aria-hidden="true">+</span> Новая статья</a>
+</section>
+
+{% if articles %}
+    <div class="article-list">
+        {% for article in articles %}
+            <article id="article-{{ article.pk }}" class="article-card" aria-labelledby="title-{{ article.pk }}">
+                <div class="card-top">
+                    <time datetime="{{ article.created_at|date:'c' }}">{{ article.created_at|date:'j E Y' }}</time>
+                    <a class="edit-link" href="{% url 'article-edit' article.pk %}" aria-label="Редактировать статью «{{ article.title }}»">Редактировать <span aria-hidden="true">↗</span></a>
+                </div>
+                <h2 id="title-{{ article.pk }}">{{ article.title }}</h2>
+                {% if article.body|length > 360 %}
+                    <details class="article-details">
+                        <summary>
+                            <span class="excerpt">{{ article.body|truncatechars:360 }}</span>
+                            <span class="expand-label">Читать полностью</span>
+                            <span class="collapse-label">Свернуть</span>
+                        </summary>
+                        <div class="article-body">{{ article.body }}</div>
+                    </details>
+                {% else %}
+                    <div class="article-body">{{ article.body }}</div>
+                {% endif %}
+            </article>
+        {% endfor %}
+    </div>
+{% else %}
+    <section class="empty-state" aria-labelledby="empty-title">
+        <span class="empty-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+        <h2 id="empty-title">Здесь пока нет статей</h2>
+        <p>Создайте первую публикацию, чтобы она появилась в списке.</p>
+    </section>
+{% endif %}
+{% endblock %}
